@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>For Chikoo 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent1:#ff9ac0;
+  --accent2:#ff6fa3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Poppins',sans-serif;background:#fffafc;overflow:hidden;}
+.stage{position:relative;width:390px;max-width:96vw;height:820px;max-height:95vh;margin:auto;border-radius:30px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.15)}
+.bg{
+  position:absolute;inset:0;background:url('https://dl.dropboxusercontent.com/scl/fi/wxqrlazklrare64yhl2ve/Screenshot_20251029_012719_Instagram.jpg?rlkey=aypuvfgao0exocstdnh9wdvpy&st=o65eoax7') center/cover no-repeat;
+  filter:blur(1.5px) brightness(1.05) saturate(1.1);transform:scale(1.02);
+}
+.overlay{position:absolute;inset:0;background:rgba(255,255,255,.4);z-index:1;}
+header{z-index:3;position:relative;padding:18px;display:flex;align-items:center;gap:12px}
+.avatar{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#fff6f9,#ffdfe8);display:flex;align-items:center;justify-content:center;font-weight:700;color:#d63b6b;font-size:22px;box-shadow:0 6px 20px rgba(214,59,107,.1)}
+.slides{position:absolute;top:90px;left:18px;right:18px;bottom:100px;z-index:3;}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.4);backdrop-filter:blur(5px);border-radius:22px;
+  opacity:0;transform:scale(.98) translateY(10px);transition:all .9s cubic-bezier(.2,.9,.2,1);
+}
+.slide.active{
+  opacity:1;
+  transform:scale(1) translateY(0);
+  animation: popSlide 0.5s ease;
+}
+@keyframes popSlide{
+  0% {opacity:0; transform:scale(0.8) translateY(20px);}
+  60% {transform:scale(1.05) translateY(-5px); opacity:1;}
+  100% {transform:scale(1) translateY(0);}
+}
+.headline{font-family:'Great Vibes',cursive;font-size:46px;color:#c92d66;text-shadow:0 8px 30px rgba(0,0,0,.1);}
+.poem{margin-top:18px;font-family:'Playfair Display',serif;font-size:17px;line-height:1.7;color:#24333a;text-align:center;max-width:86%;}
+.progress{position:absolute;bottom:18px;left:18px;right:18px;height:8px;background:rgba(0,0,0,.05);border-radius:999px;overflow:hidden;z-index:3;}
+.progress .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent1),var(--accent2));transition:width linear;}
+.heart-frame{
+  position:absolute;bottom:15%;left:50%;transform:translateX(-50%) scale(0.6);
+  width:220px;height:200px;opacity:0;z-index:4;
+}
+.heart-frame.show{animation:popIn 3s ease forwards;}
+.heart-img{
+  width:100%;height:100%;clip-path:path('M111 195C111 195 4 112 4 60C4 27 29 2 62 2C83 2 99 14 111 29C123 14 139 2 160 2C193 2 218 27 218 60C218 112 111 195 111 195Z');
+  background:url('https://dl.dropboxusercontent.com/scl/fi/wxqrlazklrare64yhl2ve/Screenshot_20251029_012719_Instagram.jpg?rlkey=aypuvfgao0exocstdnh9wdvpy&st=o65eoax7') center/cover no-repeat;
+  box-shadow:0 0 40px rgba(255,111,160,.6),0 0 80px rgba(255,111,160,.3);
+  border-radius:20px;
+}
+#playMusicBtn{
+  position:fixed;top:10px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;font-size:16px;background:#ff6fa3;color:white;
+  border:none;border-radius:10px;z-index:10;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Pop In animation for heart */
+@keyframes popIn{
+  0%{opacity:0;transform:translateX(-50%) scale(0.6);}
+  40%{opacity:1;transform:translateX(-50%) scale(1.05);}
+  100%{opacity:1;transform:translateX(-50%) scale(1);}
+}
+
+/* Heart burst/confetti */
+.heart-burst {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: radial-gradient(circle, #ff9ac0, #ff6fa3);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: burst 0.8s forwards;
+}
+@keyframes burst {
+  0% { transform: translate(0,0) scale(0.5); opacity:1; }
+  50% { transform: translate(var(--x), var(--y)) scale(1.2); opacity:1; }
+  100% { transform: translate(var(--x), var(--y)) scale(0.3); opacity:0; }
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: absolute;
+  width: 14px; height: 14px;
+  background: radial-gradient(circle, #ff9ac0, #ff6fa3);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.8;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.6); opacity:0.8; }
+  50% { opacity:1; }
+  100% { transform: translateY(-120px) scale(1); opacity:0; }
+}
+
+/* Tap overlay */
+#tapOverlay{
+  position:fixed;inset:0;background:rgba(255,255,255,0.9);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Great Vibes',cursive;font-size:32px;color:#c92d66;
+  z-index:20;cursor:pointer;
+  transition: all 0.6s ease;
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+  <header>
+    <div class="avatar">J</div>
+    <div>
+      <div style="font-weight:700;color:#26343b;">For Chikoo 💗</div>
+      <div style="font-size:12px;color:#55606a;margin-top:3px;">Made by Your jehhh 💕</div>
+    </div>
+  </header>
+
+  <div class="slides" id="slides">
+    <section class="slide active" data-dur="3000">
+      <div class="headline">A gift from my heart</div>
+      <div class="poem">A world of light & words for you, Chikoo — made with love. 💕</div>
+    </section>
+    <section class="slide" data-dur="7000">
+      <div class="headline">I love you</div>
+      <div class="poem">Every beat of my heart murmurs your name. In your eyes I find my calm, in your laughter I find my home.</div>
+    </section>
+    <section class="slide" data-dur="7000">
+      <div class="headline">I miss you</div>
+      <div class="poem">When you're away, even sunlight feels softer — I count small moments until I hold you again.</div>
+    </section>
+    <section class="slide" data-dur="7000">
+      <div class="headline">You’re my world</div>
+      <div class="poem">Your smile is my morning, your voice my favorite song. With you, ordinary days become stories I love.</div>
+    </section>
+    <section class="slide" data-dur="7000">
+      <div class="headline">I’m sorry</div>
+      <div class="poem">I hate that I made you hurt. I promise to care, to bring back only smiles. Forgive your jehhh 💕</div>
+    </section>
+    <section class="slide" data-dur="7000">
+      <div class="headline">I promise</div>
+      <div class="poem">I’ll choose you again & again — to protect your smile, to share your quiet mornings, to be your steady hand.</div>
+    </section>
+    <section class="slide" data-dur="7000">
+      <div class="headline">More than words</div>
+      <div class="poem">You are my safe place, more loved than I can say. My heart learned its home the day I met you.</div>
+    </section>
+    <section class="slide" data-dur="7000" id="final">
+      <div class="headline">Forever yours</div>
+      <div class="poem">In every gentle tomorrow, I’ll find you and call you mine. <br>Forever yours — <strong>Your jehhh💕</strong></div>
+    </section>
+  </div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="heart-frame" id="heart">
+    <div class="heart-img"></div>
+  </div>
+</div>
+
+<button id="playMusicBtn">Play Music 🎵</button>
+
+<audio id="music" preload="auto">
+  <source src="https://res.cloudinary.com/daxqckam2/video/upload/v1763102971/AudioCutter_Perfect_-_320Kbps-_Mr-Jat.in_2_ylfecg.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div id="tapOverlay">Tap to Start 💗</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const bar = document.getElementById('bar');
+const heart = document.getElementById('heart');
+let i = 0;
+let animStarted = false;
+let floatingInterval;
+
+// Heart bursts
+function heartBurst(x, y, count=6){
+  for(let j=0;j<count;j++){
+    const hb = document.createElement('div');
+    hb.className = 'heart-burst';
+    const angle = Math.random()*2*Math.PI;
+    const radius = 30 + Math.random()*20;
+    hb.style.setProperty('--x', `${Math.cos(angle)*radius}px`);
+    hb.style.setProperty('--y', `${Math.sin(angle)*radius}px`);
+    hb.style.left = `${x}px`;
+    hb.style.top = `${y}px`;
+    document.body.appendChild(hb);
+    setTimeout(()=>hb.remove(),800);
+  }
+}
+
+// Floating hearts
+function createFloatingHeart(slide){
+  const fh = document.createElement('div');
+  fh.className = 'floating-heart';
+  const rect = slide.getBoundingClientRect();
+  const x = Math.random() * (rect.width - 20);
+  const y = Math.random() * (rect.height - 20);
+  fh.style.left = `${rect.left + x}px`;
+  fh.style.top = `${rect.top + y}px`;
+  fh.style.animationDuration = `${3 + Math.random()*2}s`;
+  document.body.appendChild(fh);
+  setTimeout(()=>fh.remove(),5000);
+}
+
+function startFloating(slide){
+  clearInterval(floatingInterval);
+  floatingInterval = setInterval(()=>createFloatingHeart(slide), 500);
+}
+
+// Slide show
+function show(n){
+  slides.forEach((s,j)=>s.classList.toggle('active',j===n));
+  startFloating(slides[n]);
+  
+  const slideRect = slides[n].getBoundingClientRect();
+  heartBurst(slideRect.left + slideRect.width/2, slideRect.top + slideRect.height/2, 8);
+  
+  bar.style.transition = 'none';
+  bar.style.width = '0%';
+  const dur = +slides[n].dataset.dur;
+  setTimeout(()=>{ bar.style.transition = `width ${dur}ms linear`; bar.style.width = '100%'; },50);
+  
+  if(n===slides.length-1){
+    setTimeout(()=>heart.classList.add('show'), dur/2);
+  }
+  setTimeout(()=>{ i = (i+1) % slides.length; show(i); }, dur);
+}
+
+// Tap overlay
+const overlay = document.getElementById('tapOverlay');
+overlay.addEventListener('click', ()=>{
+  overlay.style.opacity='0';
+  overlay.style.transform='scale(0.9)';
+  setTimeout(()=>overlay.remove(),600);
+  
+  if(!animStarted){ show(0); animStarted=true; }
+  
+  const audio = document.getElementById('music');
+  audio.play().catch(()=>{});
+  document.getElementById('playMusicBtn').style.display='none';
+});
+</script>
+</body>
+</html>
